@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<form>
+	<fieldset name="event" addruleprefix="My\Component\Event\Site\Rule" label="COM_EVENT_EVENT_DEFAULT_LABEL">
+		<field
+			name="spacer"
+			type="spacer"
+			label="COM_EVENT_EVENT_REQUIRED"
+			class="text"
+		/>
+
+		<field
+			name="name"
+			type="text"
+			label="COM_EVENT_EVENT_EMAIL_NAME_LABEL"
+			id="event-name"
+			size="30"
+			filter="string"
+			required="true"
+		/>
+
+		<field
+			name="event_email"
+			type="email"
+			label="COM_EVENT_EMAIL_LABEL"
+			id="event-email"
+			size="30"
+			filter="string"
+			validate="EventEmail"
+			autocomplete="email"
+			required="true"
+		/>
+
+		<field
+			name="event_subject"
+			type="text"
+			label="COM_EVENT_EVENT_MESSAGE_SUBJECT_LABEL"
+			id="event-emailmsg"
+			size="60"
+			filter="string"
+			validate="EventEmailSubject"
+			required="true"
+		/>
+
+		<field
+			name="event_message"
+			type="textarea"
+			label="COM_EVENT_EVENT_ENTER_MESSAGE_LABEL"
+			cols="50"
+			rows="10"
+			id="event-message"
+			filter="safehtml"
+			validate="EventEmailMessage"
+			required="true"
+		/>
+
+		<field
+			name="event_email_copy"
+			type="checkbox"
+			label="COM_EVENT_EVENT_EMAIL_A_COPY_LABEL"
+			id="event-email-copy"
+		/>
+	</fieldset>
+
+	<fieldset name="captcha">
+		<field
+			name="captcha"
+			type="captcha"
+			label="COM_EVENT_CAPTCHA_LABEL"
+			validate="captcha"
+			namespace="event"
+		/>
+	</fieldset>
+</form>

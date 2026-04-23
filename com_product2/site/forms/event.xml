@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<form>
+	<fieldset name="product" addruleprefix="My\Component\Product\Site\Rule" label="COM_PRODUCT_PRODUCT_DEFAULT_LABEL">
+		<field
+			name="spacer"
+			type="spacer"
+			label="COM_PRODUCT_PRODUCT_REQUIRED"
+			class="text"
+		/>
+
+		<field
+			name="name"
+			type="text"
+			label="COM_PRODUCT_PRODUCT_EMAIL_NAME_LABEL"
+			id="product-name"
+			size="30"
+			filter="string"
+			required="true"
+		/>
+
+		<field
+			name="product_email"
+			type="email"
+			label="COM_PRODUCT_EMAIL_LABEL"
+			id="product-email"
+			size="30"
+			filter="string"
+			validate="ProductEmail"
+			autocomplete="email"
+			required="true"
+		/>
+
+		<field
+			name="product_subject"
+			type="text"
+			label="COM_PRODUCT_PRODUCT_MESSAGE_SUBJECT_LABEL"
+			id="product-emailmsg"
+			size="60"
+			filter="string"
+			validate="ProductEmailSubject"
+			required="true"
+		/>
+
+		<field
+			name="product_message"
+			type="textarea"
+			label="COM_PRODUCT_PRODUCT_ENTER_MESSAGE_LABEL"
+			cols="50"
+			rows="10"
+			id="product-message"
+			filter="safehtml"
+			validate="ProductEmailMessage"
+			required="true"
+		/>
+
+		<field
+			name="product_email_copy"
+			type="checkbox"
+			label="COM_PRODUCT_PRODUCT_EMAIL_A_COPY_LABEL"
+			id="product-email-copy"
+		/>
+	</fieldset>
+
+	<fieldset name="captcha">
+		<field
+			name="captcha"
+			type="captcha"
+			label="COM_PRODUCT_CAPTCHA_LABEL"
+			validate="captcha"
+			namespace="product"
+		/>
+	</fieldset>
+</form>

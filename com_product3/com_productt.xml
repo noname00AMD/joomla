@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<extension type="component" method="upgrade">
+
+    <name>com_product</name>
+    <version>1.0.1</version>
+    <description>Component demonstrating use of forms and form fields</description>
+    <author>me</author>
+    <creationDate>November 2024</creationDate>
+    <license>GNU General Public License version 3 or later; see LICENSE.txt</license>
+    <namespace path="src">My\Component\Product</namespace>
+    <scriptfile>install.script.php</scriptfile>
+    <languages>
+        <language tag="en-GB">language/en-GB/com_product.ini</language>
+        <!-- <language tag="en-GB">language/en-GB/com_product.sys.ini</language> -->
+    </languages>
+    <administration>
+        <menu>COM_PRODUCT</menu>
+        <submenu>
+            <menu link="option=com_categories&amp;extension=com_product">JCATEGORIES</menu>
+            <menu link="option=com_product" img="class:product"
+                alt="Product/Products">COM_PRODUCT_PRODUCTS</menu>
+        </submenu>
+        <files folder="administrator/components/com_product">
+            <folder>forms</folder>
+            <folder>helpers</folder>
+            <folder>layouts</folder>
+            <folder>services</folder>
+            <folder>src</folder>
+            <folder>tmpl</folder>
+            <folder>sql</folder>
+            <filename>access.xml</filename>
+            <filename>config.xml</filename>
+
+        </files>
+        <!-- <files folder="administrator/">
+        </files> -->
+        <languages folder="administrator">
+            <language tag="en-GB">language/en-GB/com_product.sys.ini</language>
+            <language tag="en-GB">language/en-GB/com_product.ini</language>
+
+        </languages>
+    </administration>
+    <install> <!-- Runs on install -->
+        <sql>
+            <file driver="mysql" charset="utf8">sql/install.mysql.utf8.sql</file>
+        </sql>
+    </install>
+    <uninstall> <!-- Runs on uninstall -->
+        <sql>
+            <file driver="mysql" charset="utf8">sql/uninstall.mysql.utf8.sql</file>
+        </sql>
+    </uninstall>
+    <media destination="com_product" folder="media">
+        <folder>css</folder>
+        <folder>images</folder>
+        <folder>js</folder>
+    </media>
+    <files folder="site">
+        <folder>forms</folder>
+        <folder>src</folder>
+        <folder>tmpl</folder>
+    </files>
+
+</extension>
